@@ -21,7 +21,7 @@ class SMSPredictor:
 
         # IMPORTANT:
         # Must match training max_len
-        self.max_length = 189
+        self.max_length = 33
 
         self.load_model()
 
@@ -146,6 +146,24 @@ class SMSPredictor:
             ' ',
             text
         ).strip()
+        # ✅ Thêm — URL → token URL (giống lúc training)
+        text = re.sub(
+            r'(https?://\S+|www\.\S+|\S+\.(com|net|org|io|co|uk|info|biz)\S*)',
+            ' URL ', text, flags=re.IGNORECASE
+        )
+
+        # ✅ Thêm — số điện thoại → token PHONE
+        text = re.sub(r'(\+?\d[\d\s\-\(\)]{7,}\d)', ' PHONE ', text)
+
+        # ✅ Thêm — tiền tệ → token AMOUNT
+        text = re.sub(r'£\d+[\d,\.]*', ' AMOUNT ', text)
+        text = re.sub(r'\$\d+[\d,\.]*', ' AMOUNT ', text)
+
+        # remove punctuation
+        text = re.sub(r'[^a-z0-9\s]', ' ', text)
+
+        # remove extra spaces
+        text = re.sub(r'\s+', ' ', text).strip()
 
         return text
 

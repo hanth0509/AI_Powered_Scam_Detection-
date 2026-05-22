@@ -9,7 +9,7 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: 'PhishGuard - AI Scam Detection Dashboard',
   description: 'Advanced AI-powered scam detection system for URLs, SMS, and emails with real-time threat analysis',
-  generator: 'v0.app',
+  generator: 'Custom',
   icons: {
     icon: [
       {
